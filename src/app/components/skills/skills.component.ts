@@ -179,9 +179,10 @@ import { CommonModule } from '@angular/common';
 })
 export class SkillsComponent {
   categories = [
-    { name: 'Desenvolvimento', icon: '💻', color: '#3B82F6', skills: ['ReactJS', 'TypeScript', 'Node.js', 'Angular'] },
-    { name: 'Qualidade (QA)', icon: '💎', color: '#22D3EE', skills: ['Cypress', 'Robot Framework', 'Gherkin', 'Postman'] },
-    { name: 'Agilidade & DevOps', icon: '♾️', color: '#10B981', skills: ['Scrum / Kanban', 'Git / GitHub', 'Docker', 'CI/CD'] },
-    { name: 'Essenciais (Soft)', icon: '🤝', color: '#F59E0B', skills: ['Comunicação', 'UX Design', 'Mentoria', 'Liderança'] }
+    // Fonte: currículo de QA (versão atualizada)
+    { name: 'Automação de Testes', icon: '🤖', color: '#22D3EE', skills: ['Cypress', 'Robot Framework', 'BDD · Gherkin', 'Tricentis Tosca', 'API · Postman', 'CI/CD'] },
+    { name: 'Teste de Software', icon: '💎', color: '#A78BFA', skills: ['Funcional · Regressão', 'Smoke · Exploratório', 'Casos e plano de teste', 'Defeitos no Jira', 'Baseado em risco', 'Chrome DevTools'] },
+    { name: 'Técnicas (ISTQB)', icon: '🎯', color: '#10B981', skills: ['Partição de equivalência', 'Valor limite', 'Tabela de decisão', 'Transição de estado'] },
+    { name: 'Dev & Ágil', icon: '💻', color: '#3B82F6', skills: ['JavaScript · TypeScript', 'ReactJS · Node.js', 'Python · SQL (básico)', 'Git · Docker', 'Scrum · Kanban', 'Inglês intermediário'] }
   ];
 }

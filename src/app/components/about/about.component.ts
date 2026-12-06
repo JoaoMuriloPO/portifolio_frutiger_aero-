@@ -27,16 +27,20 @@ import { CommonModule } from '@angular/common';
 
             <!-- Right: Biography -->
             <div class="bio-container">
-              <h3 class="bio-intro">Transformo ideias em experiências robustas</h3>
+              <h3 class="bio-intro">Analista de QA certificado ISTQB, com olhar de desenvolvedor</h3>
               <div class="bio-text">
                 <p>
-                  Busco excelência técnica para criar soluções que ampliem a visão do usuário através de <span>criatividade e tecnologia</span>. Atualmente, divido minha rotina entre a graduação na <strong>IFRJ</strong> e meu papel de QA na <strong>ILAB</strong>.
+                  Sou <strong>Analista de Qualidade de Software Jr na iLAB Quality Brasil</strong>, onde entrei como estagiário e fui efetivado.
+                  Trabalho com testes funcionais, de regressão, de API e <span>automação E2E com Cypress e Robot Framework (BDD)</span>,
+                  em times ágeis com Scrum e Kanban.
                 </p>
                 <p>
-                  Na <strong>ILAB</strong>, foco em automação de testes e eficiência. No desenvolvimento, busco soluções Full-Stack resilientes, escaláveis e fundamentadas em código limpo.
+                  Elaboro casos de teste a partir de requisitos e critérios de aceite, usando <span>partição de equivalência, valor limite,
+                  tabela de decisão e transição de estado</span>.
                 </p>
                 <p>
-                  Fora das telas, trago a paixão por <span>qualidade de software</span> para garantir que a usabilidade e a estabilidade caminhem juntas.
+                  Antes do QA, fui desenvolvedor full-stack na <strong>CI&amp;T</strong> (ReactJS, TypeScript e Node.js). Isso me ajuda a
+                  analisar defeitos na origem e a conversar de igual para igual com desenvolvedores.
                 </p>
               </div>
 
@@ -44,15 +48,29 @@ import { CommonModule } from '@angular/common';
                 <div class="mini-metric aero-panel">
                    <div class="m-icon">🚀</div>
                    <div class="m-txt">
-                      <span class="m-label">Status</span>
-                      <span class="m-val">QA na ILAB</span>
+                      <span class="m-label">Atualmente</span>
+                      <span class="m-val">QA Jr · iLAB</span>
+                   </div>
+                </div>
+                <div class="mini-metric aero-panel">
+                   <div class="m-icon">🏅</div>
+                   <div class="m-txt">
+                      <span class="m-label">Certificação</span>
+                      <span class="m-val">ISTQB CTFL</span>
                    </div>
                 </div>
                 <div class="mini-metric aero-panel">
                    <div class="m-icon">🎓</div>
                    <div class="m-txt">
                       <span class="m-label">Formação</span>
-                      <span class="m-val">Redes IFRJ</span>
+                      <span class="m-val">Redes · IFRJ</span>
+                   </div>
+                </div>
+                <div class="mini-metric aero-panel">
+                   <div class="m-icon">🌎</div>
+                   <div class="m-txt">
+                      <span class="m-label">Disponível</span>
+                      <span class="m-val">Remoto · Híbrido · RJ</span>
                    </div>
                 </div>
               </div>
