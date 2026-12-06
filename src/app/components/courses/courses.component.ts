@@ -34,7 +34,8 @@ import { CommonModule } from '@angular/common';
              <div class="track-card aero-panel" *ngFor="let t of mainTracks">
                 <div class="track-header" [style.border-bottom-color]="t.color">
                    <div class="track-brand">
-                      <img [src]="getIconPath(t.institution)" [alt]="t.institution" class="brand-mini-img">
+                      <img *ngIf="getIconPath(t.institution) as icone; else emojiTrack" [src]="icone" [alt]="t.institution" class="brand-mini-img">
+                      <ng-template #emojiTrack><span class="brand-emoji">🏅</span></ng-template>
                       <span class="track-inst">{{ t.institution }}</span>
                    </div>
                    <span class="track-year">{{ t.year || '2026' }}</span>
@@ -57,21 +58,22 @@ import { CommonModule } from '@angular/common';
                  <div class="cert-item" *ngFor="let cert of certificates">
                     <div class="cert-orb-container">
                        <div class="cert-orb">
-                          <img [src]="getIconPath(cert.institution)" [alt]="cert.institution" class="cert-img">
+                          <img *ngIf="getIconPath(cert.institution) as icone; else emojiCert" [src]="icone" [alt]="cert.institution" class="cert-img">
+                          <ng-template #emojiCert><span class="cert-emoji">🏅</span></ng-template>
                        </div>
                     </div>
 
                     <div class="cert-info">
                        <div class="cert-primary">
                           <span class="cert-title">{{ cert.title }}</span>
-                          <span class="cert-hours">{{ cert.hours }}</span>
+                          <span class="cert-hours" *ngIf="cert.hours">{{ cert.hours }}</span>
                        </div>
                        <div class="cert-secondary">
                           <span class="cert-inst">{{ cert.institution }}</span>
                           <span class="cert-year">{{ cert.year }}</span>
                        </div>
                     </div>
-                    <a [href]="cert.link" target="_blank" class="cert-link">
+                    <a *ngIf="cert.link" [href]="cert.link" target="_blank" rel="noopener" class="cert-link">
                        <span>🗂️</span>
                     </a>
                  </div>
@@ -140,6 +142,8 @@ import { CommonModule } from '@angular/common';
     .cert-item:hover { background: rgba(255,255,255,0.06); transform: scale(1.02); }
     .cert-orb { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: 0.4s; }
     .cert-img { width: 100%; height: 100%; object-fit: cover; }
+    .cert-emoji { font-size: 1.4rem; }
+    .brand-emoji { font-size: 1rem; line-height: 1; }
     .cert-item:hover .cert-orb { transform: rotate(10deg) scale(1.15); box-shadow: 0 0 20px rgba(34, 211, 238, 0.5); }
 
     .cert-info { flex-grow: 1; display: flex; flex-direction: column; gap: 4px; }
@@ -162,13 +166,15 @@ import { CommonModule } from '@angular/common';
 })
 export class CoursesComponent {
   mainTracks = [
-    { title: 'QA & Automação de Testes', institution: 'Alura', year: '2026', color: '#22D3EE' },
-    { title: 'Automação com Cypress', institution: 'DIO', year: '2026', color: '#34D399' },
-    { title: 'Node.js Complete', institution: 'DIO', year: '2026', color: '#34D399' },
-    { title: 'Formação React', institution: 'Rocketseat', year: '2025', color: '#3B82F6' },
+    // Fonte: currículo de QA (versão atualizada)
+    { title: 'ISTQB® Certified Tester Foundation Level (CTFL)', institution: 'ISTQB · BSTQB', year: '2026', color: '#FACC15' },
+    { title: 'Tricentis Tosca On-Prem Product Consultant (Advanced)', institution: 'Tricentis', year: '2026', color: '#A78BFA' },
+    { title: 'Cypress: Automatização de Testes E2E', institution: 'Alura', year: '2026', color: '#22D3EE' },
+    { title: 'Formação Carreira QA e Automação de Testes', institution: 'Alura', year: '2026', color: '#22D3EE' },
   ];
 
-  certificates = [
+  certificates: { title: string; institution: string; hours?: string; year: string; link?: string }[] = [
+    { title: 'Formação Node.js', institution: 'DIO', year: '2026' },
     { title: 'Formação React', institution: 'Rocketseat', hours: '35h', year: '2026', link: 'https://app.rocketseat.com.br/certificates/180541f3-0a8e-40d8-b55c-50d9b3389757' },
     { title: 'JavaScript', institution: 'Rocketseat', hours: '31h', year: '2026', link: 'https://app.rocketseat.com.br/certificates/b608fe5d-9377-420a-a3a7-8731dc2fc3cc' },
     { title: 'Fundamentos de HTML & CSS', institution: 'Rocketseat', hours: '30h', year: '2026', link: 'https://app.rocketseat.com.br/certificates/da761764-b8eb-4464-9e02-90e15511f356' },
@@ -181,11 +187,11 @@ export class CoursesComponent {
     { title: 'Discover (Foundation)', institution: 'Rocketseat', hours: '2h', year: '2026', link: 'https://app.rocketseat.com.br/certificates/9ddfe78b-0d2b-426a-b042-e165130d0873' }
   ];
 
-  getIconPath(institution: string): string {
+  getIconPath(institution: string): string | null {
     const name = institution.toLowerCase();
     if (name.includes('rocketseat')) return 'images/cursos_icons/Rocketseat.jpg';
     if (name.includes('alura')) return 'images/cursos_icons/alura.jpg';
     if (name.includes('dio')) return 'images/cursos_icons/dio.jpg';
-    return 'images/cursos_icons/Rocketseat.jpg';
+    return null; // ISTQB, Tricentis: sem logo local, mostra um selo
   }
 }
