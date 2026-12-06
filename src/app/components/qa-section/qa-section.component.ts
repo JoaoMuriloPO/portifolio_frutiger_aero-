@@ -44,7 +44,7 @@ import { CommonModule } from '@angular/common';
             <div class="m-top-bar">
                <div class="m-status">
                   <div class="s-led"></div>
-                  <span class="s-label">cypress_ts_runtime.sys</span>
+                  <span class="s-label">billflow-api-tests / 03_contas.robot</span>
                </div>
                <div class="m-actions">
                   <span></span><span></span><span class="x"></span>
@@ -53,11 +53,12 @@ import { CommonModule } from '@angular/common';
             
             <div class="m-main-screen">
                <div class="m-code-view">
-                  <div class="l"><span class="t-k">it</span>(<span class="t-v">'should pass with Dev logic'</span>, () => {{ '{' }}</div>
-                  <div class="l i"><span class="t-p">cy.visit</span>(<span class="t-v">'/'</span>);</div>
-                  <div class="l i"><span class="t-p">cy.check</span>(<span class="t-v">'TS_Contract'</span>);</div>
-                  <div class="l i"><span class="t-p">cy.wrap</span>(<span class="t-v">'Integration'</span>).<span class="t-p">should</span>(<span class="t-v">'be.fluid'</span>);</div>
-                  <div class="l">{{ '}' }});</div>
+                  <!-- Trecho real de github.com/JoaoMuriloPO/billflow-api-tests -->
+                  <div class="l"><span class="t-k">Não pagar a mesma conta duas vezes</span></div>
+                  <div class="l i"><span class="t-v">&#36;&#123;primeiro&#125;=</span><span class="sep"></span><span class="t-p">Pagar Conta</span><span class="sep"></span><span class="t-v">&#36;&#123;id&#125;</span></div>
+                  <div class="l i"><span class="t-p">Status Deve Ser</span><span class="sep"></span><span class="t-v">&#36;&#123;primeiro&#125;</span><span class="sep"></span>200</div>
+                  <div class="l i"><span class="t-v">&#36;&#123;segundo&#125;=</span><span class="sep"></span><span class="t-p">Pagar Conta</span><span class="sep"></span><span class="t-v">&#36;&#123;id&#125;</span></div>
+                  <div class="l i"><span class="t-p">Status Deve Ser</span><span class="sep"></span><span class="t-v">&#36;&#123;segundo&#125;</span><span class="sep"></span>409</div>
                </div>
                
                <div class="m-overlay">
@@ -143,6 +144,8 @@ import { CommonModule } from '@angular/common';
     .m-main-screen { background: #020617; margin: 10px; height: 280px; border-radius: 25px; overflow: hidden; position: relative; display: flex; align-items: center; padding: 45px; border: 1px solid rgba(255,255,255,0.1); }
     .m-code-view { font-family: 'Fira Code', monospace; font-size: 0.95rem; line-height: 1.8; z-index: 10; }
     .t-k { color: #f472b6; } .t-p { color: #22D3EE; } .t-v { color: #4ade80; }
+    .l { color: #e2e8f0; }
+    .sep { display: inline-block; width: 2em; }
     .l.i { padding-left: 25px; }
 
     .m-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
