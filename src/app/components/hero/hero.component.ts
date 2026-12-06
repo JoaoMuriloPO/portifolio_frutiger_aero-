@@ -26,11 +26,12 @@ import { CommonModule } from '@angular/common';
         </h1>
         
         <h2 class="hero-subtitle fade-in-entry">
-          Analista de QA | Automação | Full-Stack 🫧
+          Analista de QA · Automação de Testes 🫧
         </h2>
         
         <p class="hero-desc fade-in-entry">
-          Desenvolvedor Full-Stack focado em Qualidade. Transformando linhas de código em software resiliente e confiável através de automação estratégica. 🌊
+          Automatizo testes de API e de interface com Robot Framework e Cypress.
+          Venho do desenvolvimento full-stack, então leio o código que testo e chego na causa do bug, não só no sintoma. 🌊
         </p>
         
         <div class="hero-actions fade-in-entry">
