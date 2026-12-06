@@ -207,11 +207,11 @@ export class ProjectsComponent {
   ];
 
   projects = [
-    { id: 1, category: 'dev', tag: 'React', title: 'Calculadora Aero', desc: 'Interface de cálculo fluída com efeitos de refletividade e profundidade visual.', tech: ['React', 'CSS Modules'], github: 'https://github.com/JoaoMuriloPO', demo: '#', image: 'images/projects/react-calculadora.png' },
-    { id: 2, category: 'dev', tag: 'Next.js', title: 'NoReels Platform', desc: 'Experiência de streaming otimizada com foco em performance extrema.', tech: ['Next.js', 'Tailwind'], github: 'https://github.com/JoaoMuriloPO', demo: '#', image: 'images/projects/NoReels.png' },
-    { id: 3, category: 'dev', tag: 'Angular', title: 'Aero Portfólio', desc: 'Sua marca digital com estética Frutiger Aero (este site!).', tech: ['Angular', 'TypeScript'], github: 'https://github.com/JoaoMuriloPO', demo: 'https://portfolio-pessoal-joao-murilo.vercel.app/', image: 'images/projects/portfolio-pessoal-joao-murilo.png' },
+    { id: 1, category: 'dev', tag: 'React', title: 'Calculadora Aero', desc: 'Interface de cálculo fluída com efeitos de refletividade e profundidade visual.', tech: ['React', 'CSS Modules'], github: 'https://github.com/JoaoMuriloPO/react-calculadora-rocketseat', demo: 'https://joaomurilopo.github.io/react-calculadora-rocketseat/', image: 'images/projects/react-calculadora.png' },
+    { id: 2, category: 'dev', tag: 'Next.js', title: 'NoReels Platform', desc: 'Experiência de streaming otimizada com foco em performance extrema.', tech: ['Next.js', 'Tailwind'], github: 'https://github.com/JoaoMuriloPO/NoReels', demo: 'https://no-reels.vercel.app', image: 'images/projects/NoReels.png' },
+    { id: 3, category: 'dev', tag: 'Angular', title: 'Aero Portfólio', desc: 'Sua marca digital com estética Frutiger Aero (este site!).', tech: ['Angular', 'TypeScript'], github: 'https://github.com/JoaoMuriloPO/portifolio_frutiger_aero-', demo: 'https://portifolio-frutiger-aero.vercel.app', image: 'images/projects/portfolio-pessoal-joao-murilo.png' },
     { id: 4, category: 'qa', tag: 'Cypress', title: 'Cypress Specialist', desc: 'Automação de testes robusta para aplicações Web modernas utilizando Cypress.', tech: ['Cypress', 'JavaScript', 'E2E'], github: 'https://github.com/JoaoMuriloPO/cypress', image: 'images/projects/cypress.png' },
-    { id: 5, category: 'dev', tag: 'React', title: 'TODO App', desc: 'Simplicidade e organização com foco em UX moderna.', tech: ['React', 'Context API'], github: 'https://github.com/JoaoMuriloPO', demo: 'https://react-todo-rocketseat-gzr8.vercel.app/', image: 'images/projects/react-TODO.png' }
+    { id: 5, category: 'dev', tag: 'React', title: 'TODO App', desc: 'Simplicidade e organização com foco em UX moderna.', tech: ['React', 'Context API'], github: 'https://github.com/JoaoMuriloPO/react-TODO-rocketseat', demo: 'https://react-todo-rocketseat-gzr8.vercel.app/', image: 'images/projects/react-TODO.png' }
   ];
 
   setFilter(id: string) { 
