@@ -5,6 +5,8 @@
 
 Portfólio pessoal desenvolvido com Angular, apresentando projetos, habilidades e informações profissionais de forma moderna e profissional.
 
+🔗 **Acesse:** https://portifolio-frutiger-aero.vercel.app
+
 ## 🚀 Tecnologias
 
 * **Angular** - Framework para construção de aplicações web
@@ -17,29 +19,22 @@ Portfólio pessoal desenvolvido com Angular, apresentando projetos, habilidades 
 
 Antes de começar, você precisa ter instalado em sua máquina:
 
-* Node.js (versão 16 ou superior)
-* npm ou yarn
-* Angular CLI (`npm install -g @angular/cli`)
+* Node.js 20.19+ ou 22.12+ (exigido pelo Angular 21)
+* npm
 
 ## 🛠️ Instalação
 
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/JoaoMuriloPO/seu-novo-portfolio.git
-cd seu-novo-portfolio
+git clone https://github.com/JoaoMuriloPO/portifolio_frutiger_aero-.git
+cd portifolio_frutiger_aero-
 ```
 
 2. Instale as dependências:
 
 ```bash
 npm install
-```
-
-ou
-
-```bash
-yarn install
 ```
 
 ## 🎯 Como Executar
@@ -49,7 +44,7 @@ yarn install
 Para executar o projeto em modo de desenvolvimento:
 
 ```bash
-ng serve
+npm start
 ```
 
 A aplicação estará disponível em `http://localhost:4200/`
@@ -59,17 +54,17 @@ A aplicação estará disponível em `http://localhost:4200/`
 Para criar uma build de produção:
 
 ```bash
-ng build
+npm run build
 ```
 
-Os arquivos otimizados estarão na pasta `dist/`
+Os arquivos otimizados estarão na pasta `dist/portfolio/browser/`
 
 ### Preview da Build
 
 Após gerar a build, você pode servir os arquivos com:
 
 ```bash
-npx serve dist/
+npx serve dist/portfolio/browser
 ```
 
 ## 🎨 Características
@@ -87,10 +82,11 @@ npx serve dist/
 
 1. **Home (Hero)** - Apresentação inicial
 2. **Sobre Mim** - Informações pessoais e experiência profissional
-3. **Projetos** - Portfólio de projetos desenvolvidos
-4. **Skills** - Habilidades técnicas e ferramentas
-5. **Contato** - Informações de contato e redes sociais
-6. **Footer** - Rodapé com informações adicionais
+3. **Skills** - Habilidades técnicas e ferramentas
+4. **Projetos** - Carrossel com filtro Desenvolvimento / QA
+5. **Automation Lab** - Abordagem de qualidade e automação de testes
+6. **Cursos** - Formações e certificados
+7. **Contato** - Informações de contato e redes sociais
 
 ## 👤 Autor
 
