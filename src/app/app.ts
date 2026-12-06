@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
+import { ExperienceComponent } from './components/experience/experience.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { QaSectionComponent } from './components/qa-section/qa-section.component';
@@ -18,6 +19,7 @@ import { ContactComponent } from './components/contact/contact.component';
     HeaderComponent,
     HeroComponent,
     AboutComponent,
+    ExperienceComponent,
     SkillsComponent,
     ProjectsComponent,
     QaSectionComponent,
