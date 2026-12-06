@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
           <h2 class="hero-labs-title">Evolução do <span>Software</span></h2>
           
           <p class="hero-labs-desc">
-            Minha base Fullstack em JS/TS tornou a transição para a automação um processo natural. 
+            Minha base full-stack em JS/TS e Python tornou a transição para a automação um processo natural.
             Hoje, uso minha fluência em código para criar testes robustos que realmente entendem a lógica por trás de cada fluxo.
           </p>
           
@@ -174,18 +174,18 @@ export class QaSectionComponent {
   features = [
     { 
       icon: '💎', 
-      title: 'Performance com Cypress', 
-      desc: 'Como já domino o ecossistema JS/TS, trato a automação como uma extensão natural do desenvolvimento, criando suítes rápidas e confiáveis.' 
+      title: 'Robot Framework + Cypress',
+      desc: 'Testes de API com RequestsLibrary e JSON Schema, E2E com Browser Library (Playwright) e Cypress, organizados em keywords e Page Objects.'
     },
-    { 
-      icon: '🛡️', 
-      title: 'Cobertura Multicamada', 
-      desc: 'Versatilidade técnica: aplico desde testes manuais estratégicos até Robot Framework, garantindo que nenhuma camada fique desprotegida.' 
+    {
+      icon: '🛡️',
+      title: 'Do requisito ao CI',
+      desc: 'Escrevo histórias e critérios de aceite, derivo cenários com valor limite e partição de equivalência e rodo tudo no GitHub Actions.'
     },
-    { 
-      icon: '👁️', 
-      title: 'Diagnóstico Fullstack', 
-      desc: 'Entendo o erro no front e a falha no back. Minha visão 360º permite identificar problemas complexos que fogem do radar convencional.' 
+    {
+      icon: '👁️',
+      title: 'Diagnóstico Full-Stack',
+      desc: 'Quando um teste falha, leio o front e o back para achar a causa. Foi assim que a automação do FinTrack revelou um bug de arredondamento no orçamento.'
     }
   ];
 }

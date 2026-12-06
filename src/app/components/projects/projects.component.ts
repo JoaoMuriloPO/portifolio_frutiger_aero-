@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -49,7 +49,8 @@ import { CommonModule } from '@angular/common';
                  
                  <div class="slide-grid">
                     <div class="project-image-side">
-                       <div class="img-frame">
+                       <div class="img-frame" role="button" tabindex="0" title="Clique para ampliar"
+                            (click)="abrirImagem(p)" (keydown.enter)="abrirImagem(p)">
                           <img [src]="p.image" [alt]="p.title" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800'">
                           <div class="img-gloss"></div>
                        </div>
@@ -92,6 +93,16 @@ import { CommonModule } from '@angular/common';
           <div class="card-gloss-fixed"></div>
         </div>
 
+      </div>
+
+      <!-- Visualizador de imagem: clique abre, clique na imagem alterna zoom, Esc/fora fecha -->
+      <div class="lightbox" *ngIf="imagemAberta" (click)="fecharImagem()" role="dialog" aria-modal="true" [attr.aria-label]="imagemAberta.title">
+        <button class="lb-fechar" (click)="fecharImagem()" aria-label="Fechar">✕</button>
+        <div class="lb-palco" [class.zoom]="zoom" (click)="alternarZoom($event)" (mousemove)="moverZoom($event)">
+          <img [src]="imagemAberta.image" [alt]="imagemAberta.title"
+               [style.transform-origin]="origemZoom">
+        </div>
+        <p class="lb-legenda">{{ imagemAberta.title }} · {{ zoom ? 'clique para reduzir' : 'clique na imagem para ampliar' }}</p>
       </div>
     </section>
   `,
@@ -143,7 +154,33 @@ import { CommonModule } from '@angular/common';
       width: 100%; aspect-ratio: 16 / 10; border-radius: 30px; overflow: hidden;
       position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.2);
     }
-    .img-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .img-frame { cursor: zoom-in; }
+    .img-frame:hover img { transform: scale(1.03); }
+
+    /* Visualizador (lightbox) */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; padding: 40px;
+      background: rgba(2, 6, 23, 0.75); backdrop-filter: blur(18px) saturate(1.4);
+      animation: lbEntrar .25s ease-out;
+    }
+    .lb-palco {
+      max-width: min(1400px, 92vw); max-height: 82vh; overflow: hidden; cursor: zoom-in;
+      border-radius: 24px; border: 2px solid rgba(255,255,255,0.25);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 60px rgba(34,211,238,0.15);
+    }
+    .lb-palco img { display: block; max-width: 100%; max-height: 82vh; transition: transform .25s ease; }
+    .lb-palco.zoom { cursor: zoom-out; }
+    .lb-palco.zoom img { transform: scale(2); }
+    .lb-legenda { color: rgba(255,255,255,0.8); font-size: .9rem; font-weight: 600; margin: 0; }
+    .lb-fechar {
+      position: absolute; top: 24px; right: 28px; width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12); color: #fff;
+      font-size: 1.2rem; cursor: pointer; backdrop-filter: blur(10px);
+    }
+    .lb-fechar:hover { background: rgba(255,255,255,0.25); }
+    @keyframes lbEntrar { from { opacity: 0; } to { opacity: 1; } }
 
     /* CENTRALIZAÇÃO DO CONTEÚDO INFO */
     .project-info-side { 
@@ -207,14 +244,54 @@ export class ProjectsComponent {
   ];
 
   projects = [
-    { id: 1, category: 'dev', tag: 'React', title: 'Calculadora Aero', desc: 'Interface de cálculo fluída com efeitos de refletividade e profundidade visual.', tech: ['React', 'CSS Modules'], github: 'https://github.com/JoaoMuriloPO/react-calculadora-rocketseat', demo: 'https://joaomurilopo.github.io/react-calculadora-rocketseat/', image: 'images/projects/react-calculadora.png' },
-    { id: 2, category: 'dev', tag: 'Next.js', title: 'NoReels Platform', desc: 'Experiência de streaming otimizada com foco em performance extrema.', tech: ['Next.js', 'Tailwind'], github: 'https://github.com/JoaoMuriloPO/NoReels', demo: 'https://no-reels.vercel.app', image: 'images/projects/NoReels.png' },
-    { id: 3, category: 'dev', tag: 'Angular', title: 'Aero Portfólio', desc: 'Sua marca digital com estética Frutiger Aero (este site!).', tech: ['Angular', 'TypeScript'], github: 'https://github.com/JoaoMuriloPO/portifolio_frutiger_aero-', demo: 'https://portifolio-frutiger-aero.vercel.app', image: 'images/projects/portfolio-pessoal-joao-murilo.png' },
-    { id: 4, category: 'qa', tag: 'Cypress', title: 'Cypress Specialist', desc: 'Automação de testes robusta para aplicações Web modernas utilizando Cypress.', tech: ['Cypress', 'JavaScript', 'E2E'], github: 'https://github.com/JoaoMuriloPO/cypress', image: 'images/projects/cypress.png' },
-    { id: 5, category: 'dev', tag: 'React', title: 'TODO App', desc: 'Simplicidade e organização com foco em UX moderna.', tech: ['React', 'Context API'], github: 'https://github.com/JoaoMuriloPO/react-TODO-rocketseat', demo: 'https://react-todo-rocketseat-gzr8.vercel.app/', image: 'images/projects/react-TODO.png' }
+    // QA / Automação primeiro: é o foco do portfólio
+    { id: 1, category: 'qa', tag: 'Robot · API', title: 'BillFlow API Tests', desc: '24 testes automatizados de uma API de contas a pagar: regras de juros, valores limite, autenticação JWT e contrato via JSON Schema. Rastreabilidade por história e CI semanal.', tech: ['Robot Framework', 'RequestsLibrary', 'JSON Schema', 'GitHub Actions'], github: 'https://github.com/JoaoMuriloPO/billflow-api-tests', image: 'images/projects/billflow-api-tests.png' },
+    { id: 2, category: 'qa', tag: 'Robot · E2E', title: 'FinTrack Web Tests', desc: '17 testes E2E com Page Objects e seletores data-testid. Dados preparados via API e validados pela tela. O teste de valor limite encontrou um bug real no alerta de orçamento.', tech: ['Robot Framework', 'Browser Library', 'Playwright', 'GitHub Actions'], github: 'https://github.com/JoaoMuriloPO/fintrack-web-tests', image: 'images/projects/fintrack-web-tests.png' },
+    { id: 3, category: 'qa', tag: 'Cypress', title: 'Cypress · Web & API', desc: 'Suítes Cypress de testes E2E (login, cadastro, iframes, alerts, kanban, upload) e de API com CRUD completo.', tech: ['Cypress', 'JavaScript', 'E2E', 'API'], github: 'https://github.com/JoaoMuriloPO/cypress', image: 'images/projects/cypress.png' },
+    // Desenvolvimento: as aplicações que os testes acima validam
+    { id: 4, category: 'dev', tag: 'Python · FastAPI', title: 'BillFlow API', desc: 'API REST de contas a pagar e receber: fornecedores com CNPJ validado, status de vencimento, multa e juros por atraso e relatório de fluxo de caixa.', tech: ['Python', 'FastAPI', 'JWT', 'SQLite'], github: 'https://github.com/JoaoMuriloPO/billflow-api', image: 'images/projects/billflow-api.png' },
+    { id: 5, category: 'dev', tag: 'Python · Flask', title: 'FinTrack Web', desc: 'Controle financeiro pessoal: receitas, despesas, filtro por mês e orçamento por categoria com alertas em 80% e 100%.', tech: ['HTML', 'CSS', 'JavaScript', 'Flask'], github: 'https://github.com/JoaoMuriloPO/fintrack-web', image: 'images/projects/fintrack-web.png' },
+    { id: 6, category: 'dev', tag: 'Angular', title: 'Aero Portfólio', desc: 'Este site: Angular 21 com componentes standalone e estética Frutiger Aero.', tech: ['Angular', 'TypeScript'], github: 'https://github.com/JoaoMuriloPO/portifolio_frutiger_aero-', demo: 'https://portifolio-frutiger-aero.vercel.app', image: 'images/projects/portfolio-pessoal-joao-murilo.png' }
   ];
 
-  setFilter(id: string) { 
+  // ---------- Visualizador de imagem ----------
+  imagemAberta: { title: string; image: string } | null = null;
+  zoom = false;
+  origemZoom = 'center center';
+
+  abrirImagem(p: { title: string; image: string }) {
+    this.imagemAberta = p;
+    this.zoom = false;
+    document.body.style.overflow = 'hidden'; // trava a rolagem da página por trás
+  }
+
+  fecharImagem() {
+    this.imagemAberta = null;
+    this.zoom = false;
+    document.body.style.overflow = '';
+  }
+
+  alternarZoom(evento: MouseEvent) {
+    evento.stopPropagation(); // clicar na imagem não deve fechar o visualizador
+    this.zoom = !this.zoom;
+    this.moverZoom(evento);
+  }
+
+  /** Com zoom ativo, o ponto ampliado acompanha o mouse. */
+  moverZoom(evento: MouseEvent) {
+    if (!this.zoom) return;
+    const area = (evento.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = ((evento.clientX - area.left) / area.width) * 100;
+    const y = ((evento.clientY - area.top) / area.height) * 100;
+    this.origemZoom = `${x}% ${y}%`;
+  }
+
+  @HostListener('document:keydown.escape')
+  aoPressionarEsc() {
+    if (this.imagemAberta) this.fecharImagem();
+  }
+
+  setFilter(id: string) {
     this.currentFilter = id; 
     this.currentIndex = 0; 
   }
